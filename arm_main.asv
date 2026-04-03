@@ -1,0 +1,52 @@
+%2D Robotic Arm Simulation (2DoF & 3DoF)
+%
+%Description: Here is a simulation of a 2D robotic arm with 2 and 3 degrees
+%of freedom (2DoF & 3DoF). It draws predefined letter trajectories using
+%inverse kinematics.
+%
+%Configuration:
+%-2DoF: Elbow Up / Elbow Down
+%-3DoF: Elbow Up / Elbow Down
+%
+%
+%Author:Ana Sofía Londoño 
+%Course: Mobile Robotics
+%Year: 2026
+%
+%Note: Original implementation bases on course guidelines
+
+clear all;close all; clc
+
+%Link lenghts
+L1= 20; %arm 1
+L2= 15; %arm 2
+L3= 5; % End effector
+
+%2 Articulaciones: Codo Arriba
+figure(1)
+setupPlane(L1+L2);
+draw_circles(L1,L2);
+nombre = draw_letters();
+mov2ar(L1,L2,nombre,1);
+
+
+%2 Articulaciones: Codo Abajo
+figure(2)
+setupPlane(L1+L2);
+draw_circles(L1, L2);
+nombre = draw_letters();
+mov2ar(L1, L2, nombre, -1);
+
+%3 Articulaciones: Codo Arriba
+figure(3)
+setupPlane(L1+L2+L3);
+draw_circles3(L1, L2, L3);
+nombre = draw_letters();
+mov3ar(L1, L2, L3, nombre, 1);
+
+%3 Articulaciones: Codo Abajo
+figure(4)
+setupPlane(L1+L2+L3);
+draw_circles3(L1, L2, L3);
+nombre = draw_letters();
+mov3ar(L1, L2, L3, nombre, -1);
